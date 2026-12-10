@@ -1,0 +1,76 @@
+
+good, avg, low, none, soon, unknown, neutral, link {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.88em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+good {
+  color: #16803c;
+  background: #dcfce7;
+}
+
+avg {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+low {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+none {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+soon {
+  color: #7e22ce;
+  background: #f3e8ff;
+}
+
+unknown {
+  color: var(--md-default-fg-color--light);
+  background: var(--md-code-bg-color);
+}
+
+neutral {
+  color: var(--md-default-fg-color);
+  background: var(--md-code-bg-color);
+}
+
+link {
+  color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color--transparent);
+}
+
+[data-md-color-scheme="slate"] {
+  good {
+    color: #86efac;
+    background: #14532d;
+  }
+
+  avg {
+    color: #93c5fd;
+    background: #1e3a8a;
+  }
+
+  low {
+    color: #fcd34d;
+    background: #78350f;
+  }
+
+  none {
+    color: #fca5a5;
+    background: #7f1d1d;
+  }
+
+  soon {
+    color: #d8b4fe;
+    background: #581c87;
+  }
+}

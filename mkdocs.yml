@@ -1,0 +1,100 @@
+
+site_name: Indigo Wiki
+site_description: A collaborative knowledge base built with MkDocs Material.
+site_url: https://runnova.github.io/indigo-wiki/
+repo_url: https://github.com/runnova/indigo-wiki
+repo_name: runnova/indigo-wiki
+edit_uri: edit/main/docs/
+
+theme:
+  name: mkdocs
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
+    - content.action.view
+    - toc.follow
+    - toc.integrate
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - footnotes
+  - meta
+  - toc:
+      permalink: true
+
+  - pymdownx.details
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.tilde
+  - pymdownx.mark
+  - pymdownx.keys
+
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+
+  - pymdownx.tabbed:
+      alternate_style: true
+
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/comparison.css
+  - stylesheets/black.css
+
+nav:
+  - Home: index.md
+  - Addons:
+      - Index: addons/index.md
+      - Overview: addons/overview.md
+      - Add-on APIs: addons/api.md
+      - Hooks API: addons/hooks.md
+      - UI API: addons/ui.md
+  - Resources:
+      - Clients: resources/clients.md

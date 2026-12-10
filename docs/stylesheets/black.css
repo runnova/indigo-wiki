@@ -1,0 +1,33 @@
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #000000;
+  --md-default-bg-color--light: #080808;
+  --md-default-bg-color--lighter: #101010;
+  --md-default-bg-color--lightest: #181818;
+
+  --md-code-bg-color: #111111;
+  --md-code-fg-color: #eeeeee;
+
+  --md-footer-bg-color: #080808;
+  --md-footer-bg-color--dark: #000000;
+
+  --md-typeset-color: #ffffff;
+  --md-typeset-a-color: #8c9eff;
+
+  --md-primary-fg-color: #536dfe;
+  --md-primary-fg-color--light: #8c9eff;
+  --md-primary-fg-color--dark: #304ffe;
+
+  --md-accent-fg-color: #8c9eff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4,
+[data-md-color-scheme="slate"] .md-typeset h5,
+[data-md-color-scheme="slate"] .md-typeset h6 {
+    color: white;
+  opacity: 1;
+  margin-bottom: 20px;
+}
