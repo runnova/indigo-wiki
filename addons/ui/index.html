@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://runnova.github.io/indigo-wiki/addons/ui/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>UI API - Indigo Wiki</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../stylesheets/comparison.css" rel="stylesheet">
+        <link href="../../stylesheets/black.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Indigo Wiki</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Addons</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Index</a>
+</li>
+                                    
+<li>
+    <a href="../overview/" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../api/" class="dropdown-item">Add-on APIs</a>
+</li>
+                                    
+<li>
+    <a href="../hooks/" class="dropdown-item">Hooks API</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">UI API</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Resources</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../resources/clients/" class="dropdown-item">Clients</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../hooks/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../resources/clients/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/runnova/indigo-wiki/edit/main/docs/addons/ui.md" class="nav-link">Edit on runnova/indigo-wiki
+                                    </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="2"><a href="#add-on-ui-api" class="nav-link">Add-on UI API</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h2 id="add-on-ui-api">Add-on UI API<a class="headerlink" href="#add-on-ui-api" title="Permanent link">&para;</a></h2>
+<p>The UI API allows an add-on to create a panel containing inputs, buttons, lists, text blocks, and sections.</p>
+<p>Create a UI builder using the current add-on ID:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">ui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">addon</span><span class="p">.</span><span class="nx">UIClass</span><span class="p">(</span><span class="nx">addon</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Each UI element is stored in the builder's element map and identified by its ID. Element IDs should be unique within the add-on.</p>
+<h3 id="ui-methods">UI methods<a class="headerlink" href="#ui-methods" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createInput</code></td>
+<td><code>(id, options)</code></td>
+<td>Creates a text input.</td>
+</tr>
+<tr>
+<td><code>createButton</code></td>
+<td><code>(id, options)</code></td>
+<td>Creates a button.</td>
+</tr>
+<tr>
+<td><code>createList</code></td>
+<td><code>(id, options)</code></td>
+<td>Creates a list with removable items.</td>
+</tr>
+<tr>
+<td><code>createText</code></td>
+<td><code>(id, options)</code></td>
+<td>Creates a text block.</td>
+</tr>
+<tr>
+<td><code>createSection</code></td>
+<td><code>(id, options)</code></td>
+<td>Creates a section containing other elements.</td>
+</tr>
+<tr>
+<td><code>createPanel</code></td>
+<td><code>(options)</code></td>
+<td>Creates and registers the add-on panel.</td>
+</tr>
+<tr>
+<td><code>updateElement</code></td>
+<td><code>(elementId, updates)</code></td>
+<td>Updates an existing element's properties.</td>
+</tr>
+<tr>
+<td><code>getElement</code></td>
+<td><code>(elementId)</code></td>
+<td>Retrieves an element by ID.</td>
+</tr>
+<tr>
+<td><code>removeElement</code></td>
+<td><code>(elementId)</code></td>
+<td>Removes an element from the builder's element map.</td>
+</tr>
+<tr>
+<td><code>getAllElements</code></td>
+<td><code>()</code></td>
+<td>Returns all elements in the builder's element map.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="createinputid-options"><code>createInput(id, options)</code><a class="headerlink" href="#createinputid-options" title="Permanent link">&para;</a></h3>
+<p>Creates a text input.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td><code>"Input"</code></td>
+<td>Input label.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>Placeholder text.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>Initial input value.</td>
+</tr>
+<tr>
+<td><code>onChange</code></td>
+<td><code>function</code> or <code>null</code></td>
+<td><code>null</code></td>
+<td>Callback invoked with the new input value.</td>
+</tr>
+</tbody>
+</table>
+<p>The returned element exposes the following fields and methods:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>Element type: <code>"input"</code>.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Element ID.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Input label.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td>Placeholder text.</td>
+</tr>
+<tr>
+<td><code>value()</code></td>
+<td>Returns the current input value.</td>
+</tr>
+<tr>
+<td><code>setValue(value)</code></td>
+<td>Updates the input value.</td>
+</tr>
+<tr>
+<td><code>onChange</code></td>
+<td>Input change callback.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">nameInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ui</span><span class="p">.</span><span class="nx">createInput</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"Display name"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nx">placeholder</span><span class="o">:</span><span class="w"> </span><span class="s2">"Enter a name"</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nx">onChange</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">value</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">),</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">});</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="kd">const</span><span class="w"> </span><span class="nx">currentName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">nameInput</span><span class="p">.</span><span class="nx">value</span><span class="p">();</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nx">nameInput</span><span class="p">.</span><span class="nx">setValue</span><span class="p">(</span><span class="s2">"Indigo user"</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="createbuttonid-options"><code>createButton(id, options)</code><a class="headerlink" href="#createbuttonid-options" title="Permanent link">&para;</a></h3>
+<p>Creates a button.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td><code>"Button"</code></td>
+<td>Button label.</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td><code>function</code> or <code>null</code></td>
+<td><code>null</code></td>
+<td>Callback invoked when clicked.</td>
+</tr>
+<tr>
+<td><code>primary</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Applies the primary button style.</td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Applies the danger button style.</td>
+</tr>
+</tbody>
+</table>
+<p>The returned element includes <code>type</code>, <code>id</code>, <code>label</code>, <code>onClick</code>, <code>primary</code>, and <code>danger</code>.</p>
+<p>Example:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">ui</span><span class="p">.</span><span class="nx">createButton</span><span class="p">(</span><span class="s2">"save"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"Save settings"</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nx">primary</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nx">onClick</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Save clicked"</span><span class="p">);</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">});</span>
+</span></code></pre></div>
+<h3 id="createlistid-options"><code>createList(id, options)</code><a class="headerlink" href="#createlistid-options" title="Permanent link">&para;</a></h3>
+<p>Creates a list whose items can be removed by the user.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td><code>"List"</code></td>
+<td>List label.</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td><code>array</code></td>
+<td><code>[]</code></td>
+<td>Initial list items.</td>
+</tr>
+<tr>
+<td><code>onRemove</code></td>
+<td><code>function</code> or <code>null</code></td>
+<td><code>null</code></td>
+<td>Callback invoked with <code>(index, item)</code> before removal.</td>
+</tr>
+<tr>
+<td><code>renderItem</code></td>
+<td><code>function</code> or <code>null</code></td>
+<td><code>null</code></td>
+<td>Converts an item into display content.</td>
+</tr>
+</tbody>
+</table>
+<p>The returned element exposes the following members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items()</code></td>
+<td>Returns the current item array.</td>
+</tr>
+<tr>
+<td><code>setItems(itemsOrUpdater)</code></td>
+<td>Replaces the items or updates them using a function.</td>
+</tr>
+<tr>
+<td><code>onRemove</code></td>
+<td>Item removal callback.</td>
+</tr>
+<tr>
+<td><code>renderItem</code></td>
+<td>Optional item renderer.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>List label.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>renderItem</code> callback accepts a string or an object containing a <code>content</code> property. Other return values are converted using <code>String(item)</code>.</p>
+<p>Example:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">entries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ui</span><span class="p">.</span><span class="nx">createList</span><span class="p">(</span><span class="s2">"entries"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"Entries"</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"First"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Second"</span><span class="p">],</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nx">onRemove</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">index</span><span class="p">,</span><span class="w"> </span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Removing"</span><span class="p">,</span><span class="w"> </span><span class="nx">index</span><span class="p">,</span><span class="w"> </span><span class="nx">item</span><span class="p">);</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="nx">renderItem</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`Entry: </span><span class="si">${</span><span class="nx">item</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">});</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nx">entries</span><span class="p">.</span><span class="nx">setItems</span><span class="p">([...</span><span class="nx">entries</span><span class="p">.</span><span class="nx">items</span><span class="p">(),</span><span class="w"> </span><span class="s2">"Third"</span><span class="p">]);</span>
+</span></code></pre></div>
+<p><strong>Implementation details:</strong></p>
+<ul>
+<li><code>setItems</code> accepts either an array or an updater function.</li>
+<li><code>onRemove(index, item)</code> runs before the UI removes the selected item.</li>
+<li>If the callback also modifies an external data array, that change must be persisted separately.</li>
+<li>List elements do not implement a <code>setLabel()</code> method. Changing the <code>label</code> property directly is not guaranteed to update the rendered UI.</li>
+</ul>
+<h3 id="createtextid-options"><code>createText(id, options)</code><a class="headerlink" href="#createtextid-options" title="Permanent link">&para;</a></h3>
+<p>Creates a text block.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>Optional text label.</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>Initial text content.</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>Additional CSS class name.</td>
+</tr>
+</tbody>
+</table>
+<p>The returned element exposes:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content()</code></td>
+<td>Returns the current text content.</td>
+</tr>
+<tr>
+<td><code>setContent(value)</code></td>
+<td>Updates the text content.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ui</span><span class="p">.</span><span class="nx">createText</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"Status"</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ready"</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">});</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nx">status</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="s2">"Connected"</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="createsectionid-options"><code>createSection(id, options)</code><a class="headerlink" href="#createsectionid-options" title="Permanent link">&para;</a></h3>
+<p>Creates a section containing other UI elements.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td><code>"Section"</code></td>
+<td>Section heading.</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td><code>array</code></td>
+<td><code>[]</code></td>
+<td>Elements contained in the section.</td>
+</tr>
+<tr>
+<td><code>collapsible</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Whether the section can be collapsed.</td>
+</tr>
+</tbody>
+</table>
+<p>The returned section exposes:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isExpanded()</code></td>
+<td>Returns whether the section is expanded.</td>
+</tr>
+<tr>
+<td><code>setIsExpanded(valueOrUpdater)</code></td>
+<td>Updates the expanded state.</td>
+</tr>
+</tbody>
+</table>
+<p>Non-collapsible sections display their title as a heading.</p>
+<p>Collapsible sections display a toggle button and start collapsed.</p>
+<p>Example:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">details</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ui</span><span class="p">.</span><span class="nx">createSection</span><span class="p">(</span><span class="s2">"details"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Advanced details"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nx">collapsible</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">status</span><span class="p">],</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">});</span>
+</span></code></pre></div>
+<h3 id="createpaneloptions"><code>createPanel(options)</code><a class="headerlink" href="#createpaneloptions" title="Permanent link">&para;</a></h3>
+<p>Creates and registers the add-on's UI panel.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td><code>"Addon"</code></td>
+<td>Panel title.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>Optional panel description.</td>
+</tr>
+<tr>
+<td><code>elements</code></td>
+<td><code>array</code></td>
+<td><code>[]</code></td>
+<td>Top-level UI elements.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">ui</span><span class="p">.</span><span class="nx">createPanel</span><span class="p">({</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"My Add-on"</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"A short description of what it does."</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nx">elements</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">details</span><span class="p">],</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">});</span>
+</span></code></pre></div>
+<p>The panel ID is generated using the format <code>panel-${addonId}</code>.</p>
+<p>Creating another panel for the same add-on uses the same panel ID.</p>
+<h3 id="updating-and-removing-elements">Updating and removing elements<a class="headerlink" href="#updating-and-removing-elements" title="Permanent link">&para;</a></h3>
+<p>Use <code>getElement</code> to retrieve an existing element and <code>updateElement</code> to assign new properties.</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ui</span><span class="p">.</span><span class="nx">getElement</span><span class="p">(</span><span class="s2">"status"</span><span class="p">);</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">element</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nx">ui</span><span class="p">.</span><span class="nx">updateElement</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"New label"</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="p">});</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">}</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="nx">ui</span><span class="p">.</span><span class="nx">removeElement</span><span class="p">(</span><span class="s2">"status"</span><span class="p">);</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="kd">const</span><span class="w"> </span><span class="nx">allElements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ui</span><span class="p">.</span><span class="nx">getAllElements</span><span class="p">();</span>
+</span></code></pre></div>
+<p><code>updateElement</code> uses <code>Object.assign</code> to update the element. It does not validate properties or automatically create reactive state for arbitrary updates.</p>
+<p><code>removeElement</code> only removes the element from the builder's element map. It does not remove the element from a panel that has already been created.</p>
+<p>To update an existing panel's contents, modify its <code>elements</code> array or recreate the panel.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://runnova.github.io/indigo-wiki/addons/overview/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Overview - Indigo Wiki</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../stylesheets/comparison.css" rel="stylesheet">
+        <link href="../../stylesheets/black.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Indigo Wiki</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Addons</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Index</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../api/" class="dropdown-item">Add-on APIs</a>
+</li>
+                                    
+<li>
+    <a href="../hooks/" class="dropdown-item">Hooks API</a>
+</li>
+                                    
+<li>
+    <a href="../ui/" class="dropdown-item">UI API</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Resources</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../resources/clients/" class="dropdown-item">Clients</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../api/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/runnova/indigo-wiki/edit/main/docs/addons/overview.md" class="nav-link">Edit on runnova/indigo-wiki
+                                    </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="2"><a href="#creating-an-add-on" class="nav-link">Creating an add-on</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            
+            <li class="nav-item" data-bs-level="2"><a href="#complete-example" class="nav-link">Complete example</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            
+            <li class="nav-item" data-bs-level="2"><a href="#add-on-lifecycle-and-management" class="nav-link">Add-on lifecycle and management</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            
+            <li class="nav-item" data-bs-level="2"><a href="#persistence" class="nav-link">Persistence</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            
+            <li class="nav-item" data-bs-level="2"><a href="#security-and-reliability" class="nav-link">Security and reliability</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<p>An Indigo add-on is a JavaScript file loaded from a URL. The host fetches the file, evaluates it, and calls its global <code>onLoad(addon)</code> function when that function exists.</p>
+<p>An add-on can:</p>
+<ul>
+<li>Subscribe to host events through hooks.</li>
+<li>Transform data passed through a hook pipeline.</li>
+<li>Send messages and replies.</li>
+<li>Create a UI panel containing inputs, buttons, lists, text, and sections.</li>
+<li>Persist add-on-specific settings in <code>localStorage</code>.</li>
+<li>Return an exports object from <code>onLoad</code> for the host to retain.</li>
+</ul>
+<p>The add-on entry point is:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">onLoad</span><span class="p">(</span><span class="nx">addon</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="c1">// Initialize the add-on.</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="c1">// Register hooks, create UI, and load saved settings.</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="c1">// Optional public methods/data retained as addon.exports.</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="p">};</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The <code>onLoad</code> function is optional. If it is not defined, the loader returns <code>null</code> as the add-on's exports.</p>
+<h2 id="creating-an-add-on">Creating an add-on<a class="headerlink" href="#creating-an-add-on" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Create a plain JavaScript file, for example <code>my-addon.js</code>. The loader evaluates the source as a function body, so write a classic script rather than an ES module:</p>
+<ul>
+<li>Do not use <code>import</code> or <code>export</code> statements.</li>
+<li>Define <code>function onLoad(addon) { ... }</code> at the top level.</li>
+<li>Use the supplied <code>addon</code> object to access host capabilities.</li>
+</ul>
+</li>
+<li>
+<p>Host the JavaScript source available at a URL that the browser can fetch. The server must permit the request and handle CORS.</p>
+</li>
+<li>Pass the add-on URL to the host's add-on loader. The add-on ID is generated from the URL. Loading the same URL again unloads the existing add-on with that ID before attempting to load the new copy.</li>
+<li>Initialize settings and hooks, a usual initialization sequence is:<ol>
+<li>Read saved settings with <code>addon.persistence.getAddonData</code>.</li>
+<li>Validate the stored data before using it.</li>
+<li>Register hook callbacks with <code>addon.registerHook</code>.</li>
+<li>Create a UI instance with <code>new addon.UIClass(addon.id)</code>.</li>
+<li>Add UI elements and create a panel.</li>
+<li>Return optional methods or data from <code>onLoad</code>.</li>
+</ol>
+</li>
+</ol>
+<h2 id="complete-example">Complete example<a class="headerlink" href="#complete-example" title="Permanent link">&para;</a></h2>
+<p>The following example creates a note panel with persistent storage.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>function onLoad(addon) {
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  const { saveAddonData, getAddonData } = addon.persistence;
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  const savedNote = getAddonData("note", "");
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  const ui = new addon.UIClass(addon.id);
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  const noteInput = ui.createInput("note-input", {
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    label: "Note",
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    placeholder: "Write a note",
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    value: typeof savedNote === "string" ? savedNote : "",
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>  });
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>  const status = ui.createText("status", {
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    content: "Your note is loaded.",
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>  });
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>  const saveButton = ui.createButton("save-note", {
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    label: "Save note",
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    primary: true,
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    onClick: () =&gt; {
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>      saveAddonData("note", noteInput.value());
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>      status.setContent("Note saved.");
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    },
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>  });
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>  ui.createPanel({
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    title: "Notes",
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    description: "A simple persistent note.",
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>    elements: [noteInput, saveButton, status],
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>  });
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>  return {
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>    getNote: () =&gt; getAddonData("note", ""),
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>  };
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>}
+</span></code></pre></div>
+<h2 id="add-on-lifecycle-and-management">Add-on lifecycle and management<a class="headerlink" href="#add-on-lifecycle-and-management" title="Permanent link">&para;</a></h2>
+<p>The host's add-on manager provides functions for managing add-ons. These are not available through the <code>addon</code> object.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loadAddon</code></td>
+<td><code>(url)</code></td>
+<td>Fetches, evaluates, and initializes an add-on.</td>
+</tr>
+<tr>
+<td><code>unloadAddon</code></td>
+<td><code>(addonId)</code></td>
+<td>Unloads an add-on and removes registered resources.</td>
+</tr>
+<tr>
+<td><code>getLoadedAddons</code></td>
+<td><code>()</code></td>
+<td>Returns all loaded add-ons.</td>
+</tr>
+<tr>
+<td><code>getAddon</code></td>
+<td><code>(addonId)</code></td>
+<td>Returns an add-on or <code>undefined</code>.</td>
+</tr>
+<tr>
+<td><code>hasAddon</code></td>
+<td><code>(addonId)</code></td>
+<td>Checks whether an add-on is loaded.</td>
+</tr>
+<tr>
+<td><code>registerHook</code></td>
+<td><code>(hookName, callback)</code></td>
+<td>Registers a host-level hook.</td>
+</tr>
+<tr>
+<td><code>executeHook</code></td>
+<td><code>(hookName, data)</code></td>
+<td>Executes a hook pipeline.</td>
+</tr>
+</tbody>
+</table>
+<p>A loaded add-on record contains:</p>
+<ul>
+<li><code>id</code>: Generated add-on ID.</li>
+<li><code>url</code>: Add-on source URL.</li>
+<li><code>loadedAt</code>: Load timestamp in milliseconds.</li>
+<li><code>exports</code>: Value returned by <code>onLoad</code>, or <code>null</code>.</li>
+<li><code>code</code>: Fetched JavaScript source.</li>
+</ul>
+<h3 id="loading-and-unloading">Loading and unloading<a class="headerlink" href="#loading-and-unloading" title="Permanent link">&para;</a></h3>
+<p>When <code>loadAddon(url)</code> is called:</p>
+<ol>
+<li>Generates an add-on ID from the URL.</li>
+<li>Unloads any existing add-on with the same ID.</li>
+<li>Fetches and evaluates the source.</li>
+<li>Calls the global <code>onLoad(addon)</code> function, if available.</li>
+<li>Stores its return value as the add-on's <code>exports</code>.</li>
+</ol>
+<p>Loading the same URL replaces the existing instance. If loading the replacement fails, the previous instance has already been unloaded.</p>
+<p><code>unloadAddon(addonId)</code>:</p>
+<ul>
+<li>Removes the add-on's panel (<code>panel-${addonId}</code>).</li>
+<li>Removes the add-on from the loaded-addons map.</li>
+<li>Removes hooks registered through its <code>addon.registerHook</code> wrapper.</li>
+</ul>
+<p>It returns <code>true</code> if the add-on was unloaded, otherwise <code>false</code>.</p>
+<p>Unloading does not automatically clean up arbitrary side effects such as timers, global event listeners, monkey patches, or external resources. The implementation does not provide an <code>onUnload</code> callback, so add-ons must manage their own cleanup.</p>
+<h2 id="persistence">Persistence<a class="headerlink" href="#persistence" title="Permanent link">&para;</a></h2>
+<p>The persistence module uses two <code>localStorage</code> keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>indigo-addons</code></td>
+<td>Stores loaded add-on IDs, URLs, and timestamps.</td>
+</tr>
+<tr>
+<td><code>indigo-addon-data</code></td>
+<td>Stores settings grouped by add-on ID.</td>
+</tr>
+</tbody>
+</table>
+<p>The add-on-facing API exposes:</p>
+<ul>
+<li><code>saveAddonData</code></li>
+<li><code>getAddonData</code></li>
+<li><code>getAllAddonData</code></li>
+</ul>
+<p>The persistence module also provides these internal functions:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>persistAddons</code></td>
+<td><code>(addons)</code></td>
+<td>Saves the add-on list.</td>
+</tr>
+<tr>
+<td><code>loadPersistedAddons</code></td>
+<td><code>()</code></td>
+<td>Retrieves saved add-ons or returns <code>[]</code>.</td>
+</tr>
+<tr>
+<td><code>saveAddonData</code></td>
+<td><code>(addonId, key, value)</code></td>
+<td>Saves add-on data.</td>
+</tr>
+<tr>
+<td><code>getAddonData</code></td>
+<td><code>(addonId, key, defaultValue = null)</code></td>
+<td>Retrieves a value.</td>
+</tr>
+<tr>
+<td><code>getAllAddonData</code></td>
+<td><code>(addonId)</code></td>
+<td>Retrieves all add-on data.</td>
+</tr>
+<tr>
+<td><code>clearAddonData</code></td>
+<td><code>(addonId)</code></td>
+<td>Deletes one add-on's data.</td>
+</tr>
+<tr>
+<td><code>clearAllAddonData</code></td>
+<td><code>()</code></td>
+<td>Clears both storage keys.</td>
+</tr>
+<tr>
+<td><code>getAddonStorageInfo</code></td>
+<td><code>()</code></td>
+<td>Returns storage information and estimated size.</td>
+</tr>
+<tr>
+<td><code>exportAddonData</code></td>
+<td><code>(addonId)</code></td>
+<td>Exports settings as JSON.</td>
+</tr>
+<tr>
+<td><code>importAddonData</code></td>
+<td><code>(addonId, jsonInput)</code></td>
+<td>Imports settings from JSON or an object.</td>
+</tr>
+</tbody>
+</table>
+<p>These internal functions are not exposed through <code>addon.persistence</code>.</p>
+<h3 id="export-format">Export format<a class="headerlink" href="#export-format" title="Permanent link">&para;</a></h3>
+<p><code>exportAddonData(addonId)</code> returns a JSON string containing the add-on ID, export timestamp, and stored data.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>{
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  "addonId": "addon-example",
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  "exportedAt": "2026-01-01T00:00:00.000Z",
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  "data": {
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    "settings": {
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>      "enabled": true
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    }
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  }
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>}
+</span></code></pre></div>
+<h3 id="import-behavior">Import behavior<a class="headerlink" href="#import-behavior" title="Permanent link">&para;</a></h3>
+<p><code>importAddonData(addonId, jsonInput)</code>:</p>
+<ul>
+<li>Accepts a JSON string or object.</li>
+<li>Imports the <code>data</code> property if it is a non-array object.</li>
+<li>Otherwise, treats the input itself as the settings object.</li>
+<li>Replaces existing settings instead of merging them.</li>
+<li>Throws an error for invalid JSON or invalid top-level values.</li>
+</ul>
+<h2 id="security-and-reliability">Security and reliability<a class="headerlink" href="#security-and-reliability" title="Permanent link">&para;</a></h2>
+<p>Add-ons execute JavaScript in the application's page context using <code>new Function</code>. This is not a sandbox and does not isolate add-on code from the host.</p>
+<p>Only load add-ons from trusted sources. Remote code may change after review.</p>
+<p>Key security considerations:</p>
+<ul>
+<li><strong>Code execution:</strong> Add-ons can access browser APIs and application capabilities available in the page context.</li>
+<li><strong>Source integrity:</strong> No signature verification or integrity checks are implemented.</li>
+<li><strong>Permissions:</strong> There is no add-on permission system.</li>
+<li><strong>CORS:</strong> Remote sources must allow requests from the application's origin.</li>
+<li><strong>Content Security Policy:</strong> Policies blocking dynamic code evaluation may prevent add-ons from loading.</li>
+</ul>
+<p>Merge related lifecycle detailsTrim implementation-level persistence details</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

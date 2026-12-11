@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/addons/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/addons/api/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/addons/hooks/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/addons/overview/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/addons/ui/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://runnova.github.io/indigo-wiki/resources/clients/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+</urlset>
